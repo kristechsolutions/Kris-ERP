@@ -1,0 +1,6 @@
+{
+  "name": "PeopleDesk",
+  "description": "All-in-One Indian Business ERP & AI Suite featuring GST Accounting, Party Ledger Auto-Creation, Two-Sided Cash Book AI Review, Self-Learning UPI & Bank Statement Reconciliation, Invoicing, Orders, Inventory, Barcode Scanner, Multi-Calculator, CRM, Voice AI Copilot, and HRMS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

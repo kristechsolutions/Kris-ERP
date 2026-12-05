@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">PeopleDesk</string>
+    <string name="app_tagline">All-in-One Business ERP, GST Accounting &amp; AI Suite</string>
+
+    <!-- Navigation -->
+    <string name="nav_overview">Overview</string>
+    <string name="nav_people">People</string>
+    <string name="nav_check_in">Check-In</string>
+    <string name="nav_leads">CRM</string>
+    <string name="nav_commerce">Commerce</string>
+    <string name="nav_masters">Masters</string>
+    <string name="nav_voice_ai">Voice AI</string>
+    <string name="nav_barcodes">Barcodes</string>
+    <string name="nav_calculator">Calculator</string>
+    <string name="nav_time_leave">Leave</string>
+    <string name="nav_payroll">Payroll</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_purchases">Purchases</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_more">More</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">Unified Business ERP</string>
+    <string name="auth_welcome_subtitle">Manage GST accounting, UPI &amp; bank auto-mapping, cash book AI, billing, inventory, CRM, voice commands, and HR from one command center.</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_register">Create Workspace</string>
+    <string name="auth_sign_in_google">Continue with Google</string>
+    <string name="auth_register_google">Create Workspace with Google</string>
+    <string name="auth_signing_in">Authenticating…</string>
+    <string name="auth_sign_out">Sign out</string>
+    <string name="auth_complete_setup_title">Set Up Your Business Workspace</string>
+    <string name="auth_complete_setup_cta">Launch Business ERP</string>
+    <string name="auth_pillar_accounting">GST &amp; Ledgers</string>
+    <string name="auth_pillar_ai_recon">UPI &amp; Cash Book AI</string>
+    <string name="auth_pillar_commerce">Orders &amp; Billing</string>
+    <string name="auth_pillar_inventory">Inventory &amp; Scan</string>
+    <string name="auth_pillar_crm">CRM &amp; Voice AI</string>
+    <string name="auth_pillar_workforce">HR &amp; Payroll</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_clock_in">Clock In</string>
+    <string name="dashboard_clock_out">Clock Out</string>
+    <string name="dashboard_on_duty">On Duty</string>
+    <string name="dashboard_not_clocked_in">Ready to Start Shift</string>
+    <string name="dashboard_announcements">Announcements</string>
+    <string name="dashboard_post_announcement">Post</string>
+    <string name="dashboard_quick_actions">Quick Actions</string>
+
+    <!-- Actions & Common -->
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_reject">Reject</string>
+    <string name="action_close">Close</string>
+    <string name="action_add_employee">Add Employee</string>
+    <string name="action_request_leave">Request Leave</string>
+    <string name="action_log_shift">Log Shift</string>
+    <string name="action_add_payslip">Add Payslip</string>
+    <string name="action_generate_payroll">Generate Run</string>
+    <string name="action_add_lead">Add Lead</string>
+
+    <!-- Employees Directory -->
+    <string name="employees_directory_title">People Directory</string>
+    <string name="employees_search_placeholder">Search by name, designation, or ID…</string>
+    <string name="employees_all_departments">All Departments</string>
+    <string name="employees_empty_title">Your directory is ready</string>
+    <string name="employees_empty_description">Add employees to track designations, departments, compensation, leave balances, and payroll runs.</string>
+    <string name="employees_no_matches_title">No matching employees</string>
+    <string name="employees_no_matches_description">No employees match your current search query or department filter.</string>
+    <string name="employees_reset_filters">Reset Filters</string>
+
+    <!-- Check-In & Attendance Desk -->
+    <string name="checkin_screen_title">Attendance Check-In</string>
+    <string name="checkin_screen_subtitle">Record employee check-in &amp; check-out timestamps in real time</string>
+    <string name="checkin_metric_active">Checked In</string>
+    <string name="checkin_metric_completed_today">Checked Out Today</string>
+    <string name="checkin_desk_title">Check-In / Out Desk</string>
+    <string name="checkin_select_employee">Select Employee</string>
+    <string name="checkin_myself_label">Myself</string>
+    <string name="checkin_work_mode_label">Work Mode</string>
+    <string name="checkin_note_label">Attendance note (optional)</string>
+    <string name="checkin_note_placeholder">e.g. Client site visit, morning shift…</string>
+    <string name="checkin_action_in">Check In Now</string>
+    <string name="checkin_action_out">Check Out Now</string>
+    <string name="checkin_action_out_short">Check Out</string>
+    <string name="checkin_log_section">Attendance Activity Log</string>
+    <string name="checkin_filter_all">All</string>
+    <string name="checkin_filter_active">Checked In</string>
+    <string name="checkin_filter_completed">Checked Out</string>
+    <string name="checkin_filter_today">Today</string>
+    <string name="checkin_empty_title">No check-ins recorded yet</string>
+    <string name="checkin_empty_description">Select an employee above and tap Check In Now to log an attendance timestamp and status.</string>
+    <string name="checkin_no_matches_title">No entries match this filter</string>
+    <string name="checkin_no_matches_description">Try switching filters to view all recorded attendance check-ins.</string>
+    <string name="checkin_in_label">IN</string>
+    <string name="checkin_out_label">OUT</string>
+    <string name="checkin_active_now">Active now</string>
+
+    <!-- Lead Management -->
+    <string name="leads_screen_title">Lead Management</string>
+    <string name="leads_screen_subtitle">Track prospects, deal pipeline, and follow-ups</string>
+    <string name="leads_metric_pipeline">Open Pipeline</string>
+    <string name="leads_metric_won">Won Revenue</string>
+    <string name="leads_search_placeholder">Search lead, company, owner, or source…</string>
+    <string name="leads_all_stages">All</string>
+    <string name="leads_all_priorities">All Priorities</string>
+    <string name="leads_empty_title">Your sales pipeline is ready</string>
+    <string name="leads_empty_description">Capture incoming leads, assign team owners, track deal value, and move prospects from New to Won.</string>
+    <string name="leads_no_matches_title">No matching leads</string>
+    <string name="leads_no_matches_description">Adjust your search query, stage, or priority filter to see leads.</string>
+    <string name="leads_reset_filters">Reset Filters</string>
+    <string name="leads_unassigned">Unassigned</string>
+    <string name="leads_won_locked_banner">Deal closed as Won — financial terms are locked.</string>
+
+    <!-- Commerce Suite -->
+    <string name="commerce_title">Commerce &amp; Billing</string>
+    <string name="commerce_subtitle">Orders, quotations, inventory stock, and invoicing</string>
+    <string name="commerce_tab_orders">Orders</string>
+    <string name="commerce_tab_quotes">Quotes</string>
+    <string name="commerce_tab_inventory">Inventory</string>
+    <string name="commerce_tab_invoices">Invoices</string>
+    <string name="action_add_order">New Order</string>
+    <string name="action_add_quote">New Quote</string>
+    <string name="action_add_inventory">Add SKU</string>
+    <string name="action_add_invoice">New Invoice</string>
+
+    <!-- Barcodes & Scan Management -->
+    <string name="barcodes_title">Barcodes &amp; Scanner</string>
+    <string name="barcodes_subtitle">Live camera scanning, barcode catalog, and stock scan logs</string>
+    <string name="barcodes_tab_scanner">Scanner</string>
+    <string name="barcodes_tab_catalog">Barcodes</string>
+    <string name="barcodes_tab_logs">Scan Logs</string>
+    <string name="action_add_barcode">New Barcode</string>
+
+    <!-- Multi-Type Calculator -->
+    <string name="calculator_title">Multi-Type Calculator</string>
+    <string name="calculator_subtitle">Standard, Scientific, GST &amp; Margin, Loan EMI, Salary, and Unit Converter</string>
+
+    <!-- CRM Management -->
+    <string name="crm_title">CRM Management</string>
+    <string name="crm_subtitle">Leads, customer accounts, sales deals, and follow-up activities</string>
+    <string name="crm_tab_leads">Leads</string>
+    <string name="crm_tab_customers">Customers</string>
+    <string name="crm_tab_deals">Deals</string>
+    <string name="crm_tab_activities">Activities</string>
+    <string name="action_add_customer">Add Customer</string>
+    <string name="action_add_deal">New Deal</string>
+    <string name="action_add_activity">Log Activity</string>
+
+    <!-- Masters & Accounting Ledgers -->
+    <string name="masters_title">Masters &amp; Ledgers</string>
+    <string name="masters_subtitle">Stock groups, units, godowns, accounting ledgers &amp; day book</string>
+    <string name="masters_tab_stock">Stock Masters</string>
+    <string name="masters_tab_ledgers">Ledgers</string>
+    <string name="masters_tab_vouchers">Vouchers</string>
+    <string name="action_add_stock_group">New Group</string>
+    <string name="action_add_stock_unit">New Unit</string>
+    <string name="action_add_godown">New Godown</string>
+    <string name="action_add_ledger">New Ledger</string>
+    <string name="action_post_voucher">Post Voucher</string>
+
+    <!-- Dashboard ERP Command Center -->
+    <string name="dash_sec_masters">Master Creation</string>
+    <string name="dash_sec_reports_purchases">Reports, GST &amp; Purchases</string>
+    <string name="dash_sec_commerce">Billing, Orders &amp; Stock</string>
+    <string name="dash_sec_crm">CRM &amp; Growth</string>
+    <string name="dash_sec_tools">Warehouse &amp; Smart Tools</string>
+    <string name="dash_sec_hrms">HRMS &amp; Workforce</string>
+
+    <!-- Voice & AI Copilot -->
+    <string name="voice_ai_title">Voice &amp; AI Copilot</string>
+    <string name="voice_ai_subtitle">Speak to place orders, invoice, calculate ₹ &amp; control ERP</string>
+    <string name="voice_ai_input_placeholder">Speak or type a command (e.g. place order, GST calc)…</string>
+    <string name="cd_voice_mic">Start or stop voice command microphone</string>
+    <string name="cd_voice_send">Send command to AI Copilot</string>
+    <string name="cd_voice_toggle_tts">Toggle spoken voice replies</string>
+    <string name="cd_voice_clear">Clear conversation history</string>
+
+    <!-- GST Certificate Auto-Import -->
+    <string name="gst_upload_title">Upload GST Certificate</string>
+    <string name="gst_upload_banner_title">Auto-Create Party from GST Certificate</string>
+    <string name="gst_upload_banner_subtitle">Upload Form GST REG-06 PDF or photo — auto-fetches GSTIN, Trade/Legal Name, State &amp; Address</string>
+    <string name="gst_upload_badge">AI Auto-Fill</string>
+
+    <!-- Two-Sided Cash Book AI Scanner & Review -->
+    <string name="nav_cash_book">Cash Book</string>
+    <string name="cashbook_title">Cash Book AI Review</string>
+    <string name="cashbook_subtitle">Left: Receipts • Right: Payments • Auto-creates ledgers</string>
+    <string name="cashbook_banner_title">Scan Two-Sided Cash Book</string>
+    <string name="cashbook_banner_subtitle">Left = Receipts, Right = Payments — auto-creates missing ledgers with full Accept / Edit / Delete review</string>
+    <string name="cashbook_badge">AI Review</string>
+    <string name="cd_cashbook_back">Go back from Cash Book Review</string>
+
+    <!-- UPI & Bank Statement Smart Reconciliation -->
+    <string name="nav_upi_recon">UPI &amp; Bank</string>
+    <string name="upi_recon_title">UPI &amp; Bank Mapper</string>
+    <string name="upi_recon_banner_title">UPI &amp; Bank Statement Smart Mapper</string>
+    <string name="upi_recon_banner_subtitle">Upload screenshots, PDFs or statements — smart transaction search &amp; self-learning mapping</string>
+    <string name="upi_recon_badge">Self-Learning</string>
+    <string name="cd_upi_recon_back">Go back from UPI and Bank Statement Mapper</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_hero_workspace">All-in-one Business ERP, accounting ledgers, inventory, and AI analytics illustration</string>
+    <string name="cd_workspace_profile">Open workspace profile and account settings</string>
+    <string name="cd_search_employees">Search employees</string>
+    <string name="cd_search_leads">Search leads</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="cd_delete_item">Delete record</string>
+    <string name="cd_edit_item">Edit record</string>
+    <string name="cd_check_in_action">Check in selected employee</string>
+    <string name="cd_check_out_action">Check out employee</string>
+</resources>

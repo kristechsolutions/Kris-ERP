@@ -1,0 +1,1326 @@
+{
+  "entities": {
+    "WorkspaceProfile": {
+      "title": "WorkspaceProfile",
+      "description": "HR workspace owner profile and organization metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID owning the workspace."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Full name of the HR manager or workspace owner."
+        },
+        "email": {
+          "type": "string",
+          "description": "Work email address of the workspace owner."
+        },
+        "organizationName": {
+          "type": "string",
+          "description": "Company or organization display name."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "Role title of the workspace owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "organizationName",
+        "jobTitle",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "An employee record in the HR directory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "employeeCode": {
+          "type": "string",
+          "description": "Unique staff identifier such as EMP-101."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Employee full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Employee work email address."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Employee contact phone number."
+        },
+        "department": {
+          "type": "string",
+          "enum": [
+            "ENGINEERING",
+            "DESIGN",
+            "OPERATIONS",
+            "FINANCE",
+            "PEOPLE",
+            "SALES",
+            "MARKETING"
+          ],
+          "description": "Assigned company department."
+        },
+        "roleTitle": {
+          "type": "string",
+          "description": "Employee job title."
+        },
+        "workLocation": {
+          "type": "string",
+          "description": "Primary office or remote location."
+        },
+        "employmentStatus": {
+          "type": "string",
+          "enum": [
+            "ACTIVE",
+            "ON_LEAVE",
+            "ONBOARDING",
+            "OFFBOARDED"
+          ],
+          "description": "Current employment status."
+        },
+        "monthlySalaryCents": {
+          "type": "integer",
+          "description": "Monthly base compensation in cents."
+        },
+        "joinDate": {
+          "type": "string",
+          "description": "ISO date (YYYY-MM-DD) when the employee joined."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "employeeCode",
+        "fullName",
+        "email",
+        "phone",
+        "department",
+        "roleTitle",
+        "workLocation",
+        "employmentStatus",
+        "monthlySalaryCents",
+        "joinDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily shift clock-in and clock-out attendance log.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Name of the employee for this shift."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD)."
+        },
+        "clockInMillis": {
+          "type": "integer",
+          "description": "Shift clock-in epoch time in milliseconds."
+        },
+        "clockOutMillis": {
+          "type": "integer",
+          "description": "Optional shift clock-out epoch time in milliseconds."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Computed worked shift duration in minutes."
+        },
+        "workMode": {
+          "type": "string",
+          "enum": [
+            "OFFICE",
+            "REMOTE",
+            "FIELD"
+          ],
+          "description": "Work location mode for the shift."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CLOCKED_IN",
+            "COMPLETED"
+          ],
+          "description": "Shift completion state."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional shift remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "employeeName",
+        "dateKey",
+        "clockInMillis",
+        "durationMinutes",
+        "workMode",
+        "status",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaveRequest": {
+      "title": "LeaveRequest",
+      "description": "Employee time-off request with approval workflow.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Employee document ID or SELF."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Name of employee requesting leave."
+        },
+        "leaveType": {
+          "type": "string",
+          "enum": [
+            "ANNUAL",
+            "SICK",
+            "PERSONAL",
+            "PARENTAL",
+            "UNPAID"
+          ],
+          "description": "Category of leave requested."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "ISO start date (YYYY-MM-DD)."
+        },
+        "endDate": {
+          "type": "string",
+          "description": "ISO end date (YYYY-MM-DD)."
+        },
+        "daysCount": {
+          "type": "integer",
+          "description": "Total number of leave days requested."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Justification or context for leave."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ],
+          "description": "Workflow review status."
+        },
+        "reviewerNote": {
+          "type": "string",
+          "description": "Optional review comment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "employeeId",
+        "employeeName",
+        "leaveType",
+        "startDate",
+        "endDate",
+        "daysCount",
+        "reason",
+        "status",
+        "reviewerNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PayrollRecord": {
+      "title": "PayrollRecord",
+      "description": "Monthly employee compensation and payslip entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Associated employee document ID."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Employee full name on the payslip."
+        },
+        "department": {
+          "type": "string",
+          "enum": [
+            "ENGINEERING",
+            "DESIGN",
+            "OPERATIONS",
+            "FINANCE",
+            "PEOPLE",
+            "SALES",
+            "MARKETING"
+          ],
+          "description": "Employee department for payroll allocation."
+        },
+        "payPeriod": {
+          "type": "string",
+          "description": "Pay period label such as 2026-11."
+        },
+        "baseSalaryCents": {
+          "type": "integer",
+          "description": "Base monthly salary in cents."
+        },
+        "bonusCents": {
+          "type": "integer",
+          "description": "Bonus or allowance amount in cents."
+        },
+        "deductionsCents": {
+          "type": "integer",
+          "description": "Taxes and deductions in cents."
+        },
+        "netPayCents": {
+          "type": "integer",
+          "description": "Final net disbursement (base + bonus - deductions) in cents."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PROCESSING",
+            "PAID"
+          ],
+          "description": "Disbursement workflow status."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional payroll memo."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "employeeId",
+        "employeeName",
+        "department",
+        "payPeriod",
+        "baseSalaryCents",
+        "bonusCents",
+        "deductionsCents",
+        "netPayCents",
+        "status",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Company-wide HR announcement or policy bulletin.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Announcement headline."
+        },
+        "body": {
+          "type": "string",
+          "description": "Announcement details."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "INFO",
+            "IMPORTANT",
+            "URGENT"
+          ],
+          "description": "Urgency classification."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Name of person posting the announcement."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "body",
+        "priority",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EmployeeCheckIn": {
+      "title": "EmployeeCheckIn",
+      "description": "Employee check-in and check-out attendance entry recording server timestamps and status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "employeeId": {
+          "type": "string",
+          "description": "Employee document ID or SELF."
+        },
+        "employeeName": {
+          "type": "string",
+          "description": "Full name of the employee checking in or out."
+        },
+        "designation": {
+          "type": "string",
+          "description": "Employee job title or designation."
+        },
+        "department": {
+          "type": "string",
+          "enum": [
+            "ENGINEERING",
+            "DESIGN",
+            "OPERATIONS",
+            "FINANCE",
+            "PEOPLE",
+            "SALES",
+            "MARKETING"
+          ],
+          "description": "Employee department."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD)."
+        },
+        "workMode": {
+          "type": "string",
+          "enum": [
+            "OFFICE",
+            "REMOTE",
+            "FIELD"
+          ],
+          "description": "Work location mode for the check-in."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CHECKED_IN",
+            "CHECKED_OUT"
+          ],
+          "description": "Current check-in/out attendance status."
+        },
+        "checkInTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on check-in via FieldValue.serverTimestamp()."
+        },
+        "checkOutTimestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp recorded on check-out via FieldValue.serverTimestamp()."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional attendance remark."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "employeeId",
+        "employeeName",
+        "designation",
+        "department",
+        "dateKey",
+        "workMode",
+        "status",
+        "checkInTimestamp",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "CRM sales lead with pipeline stage, source, priority, estimated deal value, assigned owner, and follow-up tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Workspace owner Firebase UID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Primary contact full name."
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Prospect company or organization name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Contact email address (optional)."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number (optional)."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "WEBSITE",
+            "REFERRAL",
+            "LINKEDIN",
+            "COLD_OUTREACH",
+            "EVENT",
+            "PARTNER"
+          ],
+          "description": "Lead acquisition channel."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NEW",
+            "CONTACTED",
+            "QUALIFIED",
+            "PROPOSAL",
+            "WON",
+            "LOST"
+          ],
+          "description": "Current pipeline stage."
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "HOT",
+            "WARM",
+            "COLD"
+          ],
+          "description": "Lead temperature or urgency."
+        },
+        "estimatedValueCents": {
+          "type": "integer",
+          "description": "Estimated deal value in cents."
+        },
+        "assignedEmployeeId": {
+          "type": "string",
+          "description": "Assigned team member document ID or SELF."
+        },
+        "assignedEmployeeName": {
+          "type": "string",
+          "description": "Assigned team member display name."
+        },
+        "nextFollowUpDate": {
+          "type": "string",
+          "description": "Optional next follow-up date (YYYY-MM-DD)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Qualification notes and call history summary."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "companyName",
+        "email",
+        "phone",
+        "source",
+        "status",
+        "priority",
+        "estimatedValueCents",
+        "assignedEmployeeId",
+        "assignedEmployeeName",
+        "nextFollowUpDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Catalog SKU with stock quantity, reorder threshold, unit price, and availability status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Workspace owner Firebase UID." },
+        "sku": { "type": "string", "description": "Unique stock keeping unit code." },
+        "name": { "type": "string", "description": "Product or service display name." },
+        "category": {
+          "type": "string",
+          "enum": ["HARDWARE", "SOFTWARE", "SERVICES", "SUPPLIES", "EQUIPMENT"],
+          "description": "Inventory item category."
+        },
+        "unitPriceCents": { "type": "integer", "description": "Unit selling price in cents." },
+        "quantityOnHand": { "type": "integer", "description": "Current stock count on hand." },
+        "reorderLevel": { "type": "integer", "description": "Low-stock alert threshold." },
+        "unitLabel": { "type": "string", "description": "Unit of measure such as pcs, seats, or hrs." },
+        "status": {
+          "type": "string",
+          "enum": ["IN_STOCK", "LOW_STOCK", "OUT_OF_STOCK"],
+          "description": "Stock availability state."
+        },
+        "notes": { "type": "string", "description": "Optional item remarks." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "sku", "name", "category", "unitPriceCents",
+        "quantityOnHand", "reorderLevel", "unitLabel", "status",
+        "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Customer price quote with subtotal, tax, discount, and conversion workflow.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quoteNumber": { "type": "string" },
+        "customerName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "itemSummary": { "type": "string" },
+        "subtotalCents": { "type": "integer" },
+        "taxCents": { "type": "integer" },
+        "discountCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "validUntil": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "SENT", "ACCEPTED", "DECLINED", "CONVERTED"]
+        },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "quoteNumber", "customerName", "companyName", "itemSummary",
+        "subtotalCents", "taxCents", "discountCents", "totalCents",
+        "validUntil", "status", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "SalesOrder": {
+      "title": "SalesOrder",
+      "description": "Customer sales order tracking fulfillment status and invoice generation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "quotationId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "itemSummary": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "orderDate": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING", "CONFIRMED", "FULFILLED", "CANCELLED"]
+        },
+        "invoiced": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "orderNumber", "quotationId", "customerName", "companyName",
+        "itemSummary", "itemCount", "totalCents", "orderDate",
+        "status", "invoiced", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Customer billing invoice with due date, tax breakdown, and payment status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "orderId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "companyName": { "type": "string" },
+        "itemSummary": { "type": "string" },
+        "subtotalCents": { "type": "integer" },
+        "taxCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "issueDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["DRAFT", "SENT", "PAID", "OVERDUE"]
+        },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "invoiceNumber", "orderId", "customerName", "companyName",
+        "itemSummary", "subtotalCents", "taxCents", "totalCents",
+        "issueDate", "dueDate", "status", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "BarcodeRecord": {
+      "title": "BarcodeRecord",
+      "description": "Managed barcode/QR label linked to inventory SKUs or warehouse assets.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "codeValue": { "type": "string" },
+        "format": {
+          "type": "string",
+          "enum": ["QR_CODE", "CODE_128", "EAN_13", "CODE_39", "UPC_A", "DATA_MATRIX"]
+        },
+        "label": { "type": "string" },
+        "linkedInventoryId": { "type": "string" },
+        "linkedSku": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["PRODUCT", "ASSET", "LOCATION", "BATCH", "SHIPPING"]
+        },
+        "batchOrBin": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "ARCHIVED"]
+        },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "codeValue", "format", "label", "linkedInventoryId",
+        "linkedSku", "category", "batchOrBin", "status", "notes",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "ScanLog": {
+      "title": "ScanLog",
+      "description": "Recorded barcode scan event with stock action, matched item, and server timestamp.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "codeValue": { "type": "string" },
+        "format": {
+          "type": "string",
+          "enum": ["QR_CODE", "CODE_128", "EAN_13", "CODE_39", "UPC_A", "DATA_MATRIX", "OTHER"]
+        },
+        "matchedBarcodeId": { "type": "string" },
+        "matchedInventoryId": { "type": "string" },
+        "matchedLabel": { "type": "string" },
+        "actionType": {
+          "type": "string",
+          "enum": ["STOCK_IN", "STOCK_OUT", "AUDIT", "VERIFY"]
+        },
+        "quantityDelta": { "type": "integer" },
+        "operatorName": { "type": "string" },
+        "notes": { "type": "string" },
+        "scannedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "codeValue", "format", "matchedBarcodeId", "matchedInventoryId",
+        "matchedLabel", "actionType", "quantityDelta", "operatorName",
+        "notes", "scannedAt", "createdAt", "updatedAt"
+      ]
+    },
+    "CrmCustomer": {
+      "title": "CrmCustomer",
+      "description": "CRM customer account and primary contact record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "accountName": { "type": "string" },
+        "contactName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "industry": {
+          "type": "string",
+          "enum": ["TECHNOLOGY", "RETAIL", "MANUFACTURING", "FINANCE", "HEALTHCARE", "SERVICES", "OTHER"]
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["ENTERPRISE", "MID_MARKET", "SMB", "STARTER"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ACTIVE", "PROSPECT", "AT_RISK", "CHURNED"]
+        },
+        "lifetimeValueCents": { "type": "integer" },
+        "ownerName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "accountName", "contactName", "email", "phone",
+        "industry", "tier", "status", "lifetimeValueCents",
+        "ownerName", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "CrmDeal": {
+      "title": "CrmDeal",
+      "description": "CRM sales opportunity tracking stage, probability, and weighted forecast.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "stage": {
+          "type": "string",
+          "enum": ["DISCOVERY", "QUALIFICATION", "PROPOSAL", "NEGOTIATION", "CLOSED_WON", "CLOSED_LOST"]
+        },
+        "valueCents": { "type": "integer" },
+        "probabilityPercent": { "type": "integer" },
+        "expectedCloseDate": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "title", "customerId", "customerName", "stage",
+        "valueCents", "probabilityPercent", "expectedCloseDate",
+        "ownerName", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "CrmActivity": {
+      "title": "CrmActivity",
+      "description": "CRM customer interaction, call, meeting, demo, or follow-up task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "activityType": {
+          "type": "string",
+          "enum": ["CALL", "EMAIL", "MEETING", "DEMO", "FOLLOW_UP"]
+        },
+        "subject": { "type": "string" },
+        "relatedEntityName": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["SCHEDULED", "COMPLETED", "CANCELLED"]
+        },
+        "ownerName": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "activityType", "subject", "relatedEntityName",
+        "dueDate", "status", "ownerName", "notes",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "StockGroup": {
+      "title": "StockGroup",
+      "description": "Stock group master classification with HSN prefix and default GST rate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "parentGroup": { "type": "string" },
+        "hsnPrefix": { "type": "string" },
+        "defaultGstPercent": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "parentGroup", "hsnPrefix",
+        "defaultGstPercent", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "StockUnit": {
+      "title": "StockUnit",
+      "description": "Unit of measure master with UQC code and decimal precision.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "formalName": { "type": "string" },
+        "uqcCode": { "type": "string" },
+        "decimalPlaces": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "symbol", "formalName", "uqcCode",
+        "decimalPlaces", "createdAt", "updatedAt"
+      ]
+    },
+    "Godown": {
+      "title": "Godown",
+      "description": "Warehouse or godown master location for stock storage.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "managerName": { "type": "string" },
+        "capacityUnits": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "code", "name", "location",
+        "managerName", "capacityUnits", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "LedgerAccount": {
+      "title": "LedgerAccount",
+      "description": "Accounting ledger master with group classification, GSTIN, and Dr/Cr balance in paise.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "groupType": {
+          "type": "string",
+          "enum": [
+            "SUNDRY_DEBTORS", "SUNDRY_CREDITORS", "SALES_ACCOUNT", "PURCHASE_ACCOUNT",
+            "BANK_ACCOUNT", "CASH_IN_HAND", "DIRECT_EXPENSES", "INDIRECT_EXPENSES",
+            "DUTIES_TAXES", "CAPITAL_ACCOUNT"
+          ]
+        },
+        "gstin": { "type": "string" },
+        "openingBalanceCents": { "type": "integer" },
+        "balanceType": { "type": "string", "enum": ["DR", "CR"] },
+        "currentBalanceCents": { "type": "integer" },
+        "currentBalanceType": { "type": "string", "enum": ["DR", "CR"] },
+        "contactPhone": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "name", "groupType", "gstin",
+        "openingBalanceCents", "balanceType", "currentBalanceCents", "currentBalanceType",
+        "contactPhone", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "LedgerVoucher": {
+      "title": "LedgerVoucher",
+      "description": "Accounting voucher entry (Receipt, Payment, Contra, Journal, Sales, Purchase) linked to a ledger.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "voucherNumber": { "type": "string" },
+        "voucherType": {
+          "type": "string",
+          "enum": ["RECEIPT", "PAYMENT", "CONTRA", "JOURNAL", "SALES", "PURCHASE"]
+        },
+        "voucherDate": { "type": "string" },
+        "ledgerId": { "type": "string" },
+        "ledgerName": { "type": "string" },
+        "entrySide": { "type": "string", "enum": ["DR", "CR"] },
+        "amountCents": { "type": "integer" },
+        "referenceNo": { "type": "string" },
+        "narration": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "voucherNumber", "voucherType", "voucherDate",
+        "ledgerId", "ledgerName", "entrySide", "amountCents",
+        "referenceNo", "narration", "createdAt", "updatedAt"
+      ]
+    },
+    "PaymentMappingRule": {
+      "title": "PaymentMappingRule",
+      "description": "Self-learning UPI and bank transaction mapping rule that remembers counterparty/UPI ID patterns and improves future suggestions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "patternKey": { "type": "string" },
+        "displayPattern": { "type": "string" },
+        "paymentMode": {
+          "type": "string",
+          "enum": ["UPI", "NEFT", "IMPS", "RTGS", "CARD", "CHEQUE", "BANK_TRANSFER", "ANY"]
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["CREDIT", "DEBIT", "ANY"]
+        },
+        "targetLedgerName": { "type": "string" },
+        "targetLedgerGroup": {
+          "type": "string",
+          "enum": [
+            "SUNDRY_DEBTORS", "SUNDRY_CREDITORS", "SALES_ACCOUNT", "PURCHASE_ACCOUNT",
+            "BANK_ACCOUNT", "CASH_IN_HAND", "DIRECT_EXPENSES", "INDIRECT_EXPENSES",
+            "DUTIES_TAXES", "CAPITAL_ACCOUNT"
+          ]
+        },
+        "preferredVoucherType": {
+          "type": "string",
+          "enum": ["RECEIPT", "PAYMENT", "CONTRA", "JOURNAL", "SALES", "PURCHASE"]
+        },
+        "matchCount": { "type": "integer" },
+        "lastNarrationSample": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "patternKey", "displayPattern", "paymentMode", "direction",
+        "targetLedgerName", "targetLedgerGroup", "preferredVoucherType",
+        "matchCount", "lastNarrationSample", "createdAt", "updatedAt"
+      ]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Company legal profile, GSTIN, state code, bank details, UPI ID, financial year, prefixes, and ERP automation toggles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "companyLegalName": { "type": "string" },
+        "tradeName": { "type": "string" },
+        "gstin": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "stateName": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "bankName": { "type": "string" },
+        "bankAccountNo": { "type": "string" },
+        "bankIfsc": { "type": "string" },
+        "upiId": { "type": "string" },
+        "financialYear": { "type": "string" },
+        "invoicePrefix": { "type": "string" },
+        "purchasePrefix": { "type": "string" },
+        "creditNotePrefix": { "type": "string" },
+        "debitNotePrefix": { "type": "string" },
+        "defaultGstPercent": { "type": "integer" },
+        "termsAndConditions": { "type": "string" },
+        "autoPostToLedger": { "type": "boolean" },
+        "autoAdjustStock": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "companyLegalName", "tradeName", "gstin", "stateCode", "stateName",
+        "address", "phone", "email", "bankName", "bankAccountNo", "bankIfsc", "upiId",
+        "financialYear", "invoicePrefix", "purchasePrefix", "creditNotePrefix",
+        "debitNotePrefix", "defaultGstPercent", "termsAndConditions",
+        "autoPostToLedger", "autoAdjustStock", "createdAt", "updatedAt"
+      ]
+    },
+    "PurchaseBill": {
+      "title": "PurchaseBill",
+      "description": "Vendor purchase bill or expense record with GST ITC breakup, partial payment tracking, and ledger/stock integration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "billNumber": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "vendorGstin": { "type": "string" },
+        "billDate": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "itemSummary": { "type": "string" },
+        "hsnCode": { "type": "string" },
+        "taxableCents": { "type": "integer" },
+        "cgstCents": { "type": "integer" },
+        "sgstCents": { "type": "integer" },
+        "igstCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "paidAmountCents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["UNPAID", "PARTIAL", "PAID"] },
+        "category": { "type": "string", "enum": ["INVENTORY_PURCHASE", "RAW_MATERIAL", "DIRECT_EXPENSE", "INDIRECT_EXPENSE", "ASSET"] },
+        "itcEligible": { "type": "boolean" },
+        "postedToLedger": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "billNumber", "vendorName", "vendorGstin", "billDate", "dueDate",
+        "itemSummary", "hsnCode", "taxableCents", "cgstCents", "sgstCents", "igstCents",
+        "totalCents", "paidAmountCents", "status", "category", "itcEligible",
+        "postedToLedger", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "CreditDebitNote": {
+      "title": "CreditDebitNote",
+      "description": "Sales return Credit Note or Purchase return Debit Note with GST tax adjustment.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "noteNumber": { "type": "string" },
+        "noteType": { "type": "string", "enum": ["CREDIT_NOTE", "DEBIT_NOTE"] },
+        "partyName": { "type": "string" },
+        "partyGstin": { "type": "string" },
+        "originalDocNumber": { "type": "string" },
+        "noteDate": { "type": "string" },
+        "reason": { "type": "string" },
+        "taxableCents": { "type": "integer" },
+        "taxCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ISSUED", "ADJUSTED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "noteNumber", "noteType", "partyName", "partyGstin",
+        "originalDocNumber", "noteDate", "reason", "taxableCents", "taxCents",
+        "totalCents", "status", "notes", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/WorkspaceProfile"
+      },
+      "description": "Authenticated HR workspace owner profile."
+    },
+    "/users/{userId}/employees/{employeeId}": {
+      "schema": {
+        "$ref": "#/entities/Employee"
+      },
+      "description": "Employee directory records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/attendance/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/AttendanceRecord"
+      },
+      "description": "Daily shift attendance logs scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/leaveRequests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/LeaveRequest"
+      },
+      "description": "Employee leave requests scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/payroll/{payrollId}": {
+      "schema": {
+        "$ref": "#/entities/PayrollRecord"
+      },
+      "description": "Monthly payroll and payslip records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/announcements/{announcementId}": {
+      "schema": {
+        "$ref": "#/entities/Announcement"
+      },
+      "description": "HR announcements scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/checkIns/{checkInId}": {
+      "schema": {
+        "$ref": "#/entities/EmployeeCheckIn"
+      },
+      "description": "Employee check-in and check-out attendance timestamps and statuses scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/leads/{leadId}": {
+      "schema": {
+        "$ref": "#/entities/Lead"
+      },
+      "description": "CRM leads and sales pipeline records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/inventory/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/InventoryItem"
+      },
+      "description": "Inventory catalog items and stock levels scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/quotations/{quotationId}": {
+      "schema": {
+        "$ref": "#/entities/Quotation"
+      },
+      "description": "Customer price quotations scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/SalesOrder"
+      },
+      "description": "Sales orders and fulfillment records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/invoices/{invoiceId}": {
+      "schema": {
+        "$ref": "#/entities/Invoice"
+      },
+      "description": "Customer invoices and payment records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/barcodes/{barcodeId}": {
+      "schema": {
+        "$ref": "#/entities/BarcodeRecord"
+      },
+      "description": "Managed barcode and QR code catalog scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/scanLogs/{scanId}": {
+      "schema": {
+        "$ref": "#/entities/ScanLog"
+      },
+      "description": "Barcode scan event history scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/crmCustomers/{customerId}": {
+      "schema": {
+        "$ref": "#/entities/CrmCustomer"
+      },
+      "description": "CRM customer accounts and contacts scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/crmDeals/{dealId}": {
+      "schema": {
+        "$ref": "#/entities/CrmDeal"
+      },
+      "description": "CRM sales opportunities and deal pipeline scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/crmActivities/{activityId}": {
+      "schema": {
+        "$ref": "#/entities/CrmActivity"
+      },
+      "description": "CRM calls, meetings, demos, and follow-up activities scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/stockGroups/{groupId}": {
+      "schema": {
+        "$ref": "#/entities/StockGroup"
+      },
+      "description": "Stock group masters scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/stockUnits/{unitId}": {
+      "schema": {
+        "$ref": "#/entities/StockUnit"
+      },
+      "description": "Stock unit of measure masters scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/godowns/{godownId}": {
+      "schema": {
+        "$ref": "#/entities/Godown"
+      },
+      "description": "Godown / warehouse masters scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/ledgers/{ledgerId}": {
+      "schema": {
+        "$ref": "#/entities/LedgerAccount"
+      },
+      "description": "Chart of accounts ledger masters scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/vouchers/{voucherId}": {
+      "schema": {
+        "$ref": "#/entities/LedgerVoucher"
+      },
+      "description": "Day book and accounting voucher entries scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/paymentMappingRules/{ruleId}": {
+      "schema": {
+        "$ref": "#/entities/PaymentMappingRule"
+      },
+      "description": "Learned UPI and bank statement mapping rules scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/businessSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/BusinessSettings"
+      },
+      "description": "Business GST, bank, UPI, prefix, and ERP automation settings scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/purchaseBills/{billId}": {
+      "schema": {
+        "$ref": "#/entities/PurchaseBill"
+      },
+      "description": "Vendor purchase bills and ITC expense records scoped to the authenticated workspace owner."
+    },
+    "/users/{userId}/creditDebitNotes/{noteId}": {
+      "schema": {
+        "$ref": "#/entities/CreditDebitNote"
+      },
+      "description": "Sales return Credit Notes and Purchase return Debit Notes scoped to the authenticated workspace owner."
+    }
+  }
+}
